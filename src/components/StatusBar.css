@@ -1,0 +1,7 @@
+.status-bar-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  border-top: 1px solid #ccc;
+  background-color: #f2f2f2;
+}

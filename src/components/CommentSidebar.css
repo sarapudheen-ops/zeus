@@ -1,0 +1,19 @@
+.comment-sidebar {
+  width: 300px;
+  padding: 10px;
+  border-left: 1px solid #ccc;
+  background-color: #f2f2f2;
+}
+
+.comment {
+  margin-bottom: 10px;
+}
+
+.comment-author {
+  font-weight: bold;
+}
+
+.reply {
+  margin-left: 20px;
+  margin-top: 5px;
+}

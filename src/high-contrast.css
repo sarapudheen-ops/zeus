@@ -1,0 +1,22 @@
+body.high-contrast {
+  background-color: black;
+  color: white;
+}
+
+body.high-contrast .grid-container {
+  background-color: black;
+  color: white;
+}
+
+body.high-contrast .row-header,
+body.high-contrast .col-header {
+  background-color: black;
+  color: white;
+  border-right: 1px solid white;
+  border-bottom: 1px solid white;
+}
+
+body.high-contrast .selected {
+  background-color: #333;
+  border: 1px solid white;
+}

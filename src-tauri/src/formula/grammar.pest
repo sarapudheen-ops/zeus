@@ -1,0 +1,12 @@
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+
+number = @{ ("-")? ~ ('0'..'9')+ ~ ("." ~ ('0'..'9')*)? }
+string = @{ "\"" ~ (ASCII_ALPHANUMERIC*) ~ "\"" }
+cell = @{ (ASCII_ALPHA)+ ~ (ASCII_DIGIT)+ }
+
+primary = { number | string | cell | "(" ~ expression ~ ")" }
+infix = { primary ~ (("+" | "-") ~ primary)* }
+term = { infix ~ (("*" | "/") ~ infix)* }
+expression = { term }
+
+formula = { "=" ~ expression ~ EOI }
