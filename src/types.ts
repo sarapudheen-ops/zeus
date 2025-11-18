@@ -45,3 +45,24 @@ export interface PageLayout {
     right: number;
   };
 }
+
+export interface CellAddress {
+  row: number;
+  col: number;
+}
+
+export interface CellData {
+  raw: string;
+  formula?: string;
+}
+
+export interface SheetSnapshot {
+  cells: Record<string, CellData>;
+}
+
+export type Value = number | string | boolean | null;
+
+export interface EvaluationResult {
+  values: Record<string, Value>;
+  errors: Record<string, string>;
+}
