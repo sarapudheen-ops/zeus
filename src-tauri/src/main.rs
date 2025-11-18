@@ -3,9 +3,15 @@
   windows_subsystem = "windows"
 )]
 
+mod engine;
 use app::commands::{AppState, Sheet, Workbook};
 use std::collections::HashMap;
 use std::sync::Mutex;
+
+#[tauri::command]
+fn evaluate_sheet_cmd(sheet: engine::types::SheetSnapshot) -> engine::types::EvaluationResult {
+    engine::evaluate_sheet(sheet)
+}
 
 fn main() {
   let initial_sheet = Sheet {
@@ -61,7 +67,8 @@ fn main() {
         app::commands::delete_hyperlink,
         app::commands::set_page_layout,
         app::commands::print_sheet,
-        app::commands::goal_seek
+        app::commands::goal_seek,
+        evaluate_sheet_cmd
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");

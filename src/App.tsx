@@ -10,6 +10,7 @@ import PivotTableDialog from './components/PivotTableDialog';
 import SparklineDialog from './components/SparklineDialog';
 import HyperlinkDialog from './components/HyperlinkDialog';
 import PageLayoutDialog from './components/PageLayoutDialog';
+import Spreadsheet from './components/Spreadsheet';
 import { Workbook, Sheet } from './types';
 
 function App() {
@@ -86,6 +87,7 @@ function App() {
       />
       <Grid onSelectCell={handleSelectCell} />
       <StatusBar />
+      <Spreadsheet />
       {showPivotTableDialog && (
         <PivotTableDialog
           sheetId={workbook.active_sheet_id}
