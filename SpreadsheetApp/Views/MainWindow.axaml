@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SpreadsheetApp.Views.ViewModels"
+        xmlns:controls="clr-namespace:SpreadsheetApp.Controls"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="SpreadsheetApp.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Modern Spreadsheet">
+
+  <Design.DataContext>
+    <vm:MainWindowViewModel/>
+  </Design.DataContext>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Menu Bar -->
+    <Menu Grid.Row="0">
+      <MenuItem Header="_File">
+        <MenuItem Header="_New" Command="{Binding NewCommand}"/>
+        <MenuItem Header="_Open..." Command="{Binding OpenCommand}"/>
+        <MenuItem Header="_Save" Command="{Binding SaveCommand}"/>
+        <MenuItem Header="Save _As..." Command="{Binding SaveAsCommand}"/>
+        <Separator/>
+        <MenuItem Header="_Exit" Command="{Binding ExitCommand}"/>
+      </MenuItem>
+      <MenuItem Header="_Edit">
+        <MenuItem Header="_Undo" Command="{Binding UndoCommand}"/>
+        <MenuItem Header="_Redo" Command="{Binding RedoCommand}"/>
+        <Separator/>
+        <MenuItem Header="Cu_t" Command="{Binding CutCommand}"/>
+        <MenuItem Header="_Copy" Command="{Binding CopyCommand}"/>
+        <MenuItem Header="_Paste" Command="{Binding PasteCommand}"/>
+      </MenuItem>
+      <!-- Additional menu items to be implemented -->
+    </Menu>
+
+    <!-- Toolbar -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="5" Margin="5">
+      <Button ToolTip.Tip="New" Command="{Binding NewCommand}">
+        <PathIcon Data="M0,0 L10,0 L10,10 L0,10 Z M2,2 L8,2 L8,8 L2,8 Z"/>
+      </Button>
+      <Button ToolTip.Tip="Open" Command="{Binding OpenCommand}">
+        <PathIcon Data="M0,0 L10,0 L10,10 L0,10 Z M2,2 L8,2 L8,8 L2,8 Z M3,4 L7,4 M3,6 L7,6"/>
+      </Button>
+      <!-- Additional toolbar buttons to be implemented -->
+    </StackPanel>
+
+    <!-- Formula Bar and Spreadsheet -->
+    <Grid Grid.Row="2">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- Formula Bar -->
+      <Grid Grid.Row="0" Background="#F0F0F0" Margin="5">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Column="0" Text="{Binding SelectedCellReference}"
+                   VerticalAlignment="Center" Margin="5,0" Width="80"/>
+        <controls:FormulaBar Grid.Column="1" Text="{Binding SelectedCellFormula, Mode=TwoWay}"/>
+      </Grid>
+
+      <!-- Spreadsheet Grid -->
+      <Border Grid.Row="1" BorderBrush="#CCCCCC" BorderThickness="1" Margin="5">
+        <controls:SpreadsheetGrid DataContext="{Binding ActiveWorksheet}"/>
+      </Border>
+    </Grid>
+
+    <!-- Status Bar -->
+    <Border Grid.Row="3" BorderBrush="#CCCCCC" BorderThickness="0,1,0,0" Padding="5">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="{Binding StatusMessage}"/>
+            <TextBlock Grid.Column="1" Text="{Binding CellCount, StringFormat='Cells: {0}'}"/>
+        </Grid>
+    </Border>
+  </Grid>
+</Window>
